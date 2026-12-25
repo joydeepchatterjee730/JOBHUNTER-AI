@@ -1,0 +1,53 @@
+provider_priority:
+  - siwc
+  - openai_api
+  - deterministic_fallback
+
+siwc:
+  enabled: true
+  issuer: https://auth.openai.com
+  discovery_url: https://auth.openai.com/.well-known/openid-configuration
+  authorize_endpoint: https://auth.openai.com/api/accounts/authorize
+  token_endpoint: https://auth.openai.com/api/accounts/oauth/token
+  jwks_uri: https://auth.openai.com/.well-known/jwks.json
+  models_endpoint: https://api.openai.com/v1/models
+  responses_endpoint: https://api.openai.com/v1/responses
+  resource: https://api.openai.com/v1
+  agent_name_hint: JOBHUNTER AI
+  scopes:
+    - openid
+    - profile
+    - email
+    - offline_access
+    - resource.invoke
+    - chatgpt.tokens.use.direct
+  registration_client_id: dynamic_agent_client
+  redirect_host: 127.0.0.1
+  redirect_port: 1455
+  redirect_path: /auth/callback
+  preferred_model_families:
+    - gpt-6
+    - gpt-5
+    - gpt-4.1
+    - gpt-4o
+    - o4-mini
+    - o3-mini
+
+openai_api:
+  enabled: true
+  env_key: OPENAI_API_KEY
+  base_url: https://api.openai.com/v1
+  preferred_model_families:
+    - gpt-4.1
+    - gpt-4o
+    - gpt-4o-mini
+  billing_notice: >
+    OpenAI API usage is billed separately from ChatGPT Plus/Pro subscriptions.
+    Review usage and spending limits at https://platform.openai.com/usage.
+
+limits:
+  max_concurrent_ai_requests: 2
+  max_retries: 2
+  request_timeout_seconds: 60
+  daily_token_budget: 250000
+  temperature: 0.2

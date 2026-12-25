@@ -1,0 +1,50 @@
+scoring_weights:
+  technical_skills: 0.30
+  experience_alignment: 0.20
+  role_relevance: 0.15
+  education_eligibility: 0.15
+  location_work_mode: 0.10
+  industry_preferences: 0.10
+
+thresholds:
+  minimum_fit_score: 50.0
+  excellent_match: 85.0
+  strong_match: 70.0
+  moderate_match: 55.0
+  weak_match: 40.0
+
+discovery:
+  overlap_window_hours: 24
+  max_new_jobs_per_run: 200
+  max_jobs_to_evaluate_per_run: 50
+  max_resumes_per_run: 25
+  max_applications_to_prepare_per_run: 20
+  max_applications_to_submit_per_run: 10
+  request_delay_seconds: 1.2
+  http_timeout_seconds: 25
+  max_retries: 2
+
+preferred_industries:
+  - artificial intelligence
+  - machine learning
+  - developer tools
+  - saas
+  - cloud
+  - fintech
+  - analytics
+  - robotics
+  - enterprise software
+  - startup
+
+scheduler:
+  enabled: false
+  interval_hours: 12
+  task_name: JOBHUNTER_AI
+
+humanizer:
+  require_clever_before_apply: false
+  # If false AND Clever API is externally unavailable, prepared items are placed in
+  # WAITING_FOR_CLEVER queue and MUST NOT be falsely marked HUMANIZED.
+  # Set to true to hard-block Playwright submission until Clever output is imported.
+  hard_block_unhumanized: true
+  max_words_per_chunk: 2500

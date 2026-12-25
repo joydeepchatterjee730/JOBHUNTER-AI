@@ -1,0 +1,128 @@
+categories:
+  software_engineering:
+    display_name: Software Engineering
+    titles:
+      - Software Engineer
+      - Software Development Engineer
+      - SDE
+      - Backend Developer
+      - Backend Engineer
+      - Full Stack Developer
+      - Full Stack Engineer
+      - Frontend Developer
+      - Frontend Engineer
+      - Python Developer
+      - Graduate Software Engineer
+      - Software Engineer Intern
+    synonyms:
+      - SWE
+      - Junior Software Engineer
+      - Associate Software Engineer
+      - New Grad Software Engineer
+      - Software Developer
+      - Application Developer
+
+  artificial_intelligence:
+    display_name: Artificial Intelligence
+    titles:
+      - AI Engineer
+      - Generative AI Engineer
+      - LLM Engineer
+      - Applied AI Engineer
+      - NLP Engineer
+      - Computer Vision Engineer
+      - AI Research Engineer
+    synonyms:
+      - GenAI Engineer
+      - AI/ML Engineer
+      - Artificial Intelligence Engineer
+      - Agentic AI Engineer
+      - AI Developer
+      - AI Intern
+
+  machine_learning:
+    display_name: Machine Learning
+    titles:
+      - Machine Learning Engineer
+      - ML Engineer
+      - Deep Learning Engineer
+      - Applied ML Engineer
+      - MLOps Engineer
+      - Junior Data Scientist
+    synonyms:
+      - MLE
+      - Data Scientist
+      - Applied Scientist
+      - Machine Learning Intern
+      - ML Research Intern
+
+  data_engineering:
+    display_name: Data Engineering
+    titles:
+      - Data Engineer
+      - Analytics Engineer
+      - Junior Data Engineer
+      - Python Data Engineer
+      - Data Analyst
+    synonyms:
+      - ETL Developer
+      - BI Engineer
+      - Data Platform Engineer
+      - Data Engineering Intern
+
+  product_management:
+    display_name: Product Management
+    titles:
+      - Associate Product Manager
+      - Product Manager
+      - Technical Product Manager
+      - Product Analyst
+      - Product Operations Analyst
+      - Product Management Intern
+    synonyms:
+      - APM
+      - Junior Product Manager
+      - Product Intern
+      - Product Ops
+
+experience_preferences:
+  min_years: 0
+  max_years: 2
+  prioritize_fresher: true
+  accept_internships: true
+  accept_full_time: true
+  exclude_senior_keywords:
+    - senior
+    - staff
+    - principal
+    - lead
+    - director
+    - vp
+    - vice president
+    - head of
+    - manager ii
+    - distinguished
+    - architect
+
+locations:
+  preferred:
+    - India
+    - Chennai
+    - Bengaluru
+    - Bangalore
+    - Hyderabad
+    - Pune
+    - Mumbai
+    - Delhi NCR
+    - Gurgaon
+    - Gurugram
+    - Noida
+    - Kolkata
+    - Remote
+  allow_international_if_authorized: true
+  remote_keywords:
+    - remote
+    - work from home
+    - wfh
+    - distributed
+    - anywhere

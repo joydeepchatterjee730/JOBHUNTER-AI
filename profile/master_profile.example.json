@@ -1,0 +1,64 @@
+{
+  "name": "",
+  "email": "",
+  "phone": "",
+  "location": "India",
+  "linkedin_url": "",
+  "github_url": "",
+  "portfolio_url": "",
+  "master_resume_path": "profile/master_resume.pdf",
+  "summary": "",
+  "education": [
+    {
+      "institution": "",
+      "degree": "B.Tech",
+      "branch": "Computer Science",
+      "graduation_year": "",
+      "cgpa": ""
+    }
+  ],
+  "university": "",
+  "branch": "",
+  "graduation_year": "",
+  "cgpa": "",
+  "technical_skills": [],
+  "programming_languages": [],
+  "frameworks": [],
+  "tools": [],
+  "internships": [],
+  "employment_experience": [],
+  "projects": [],
+  "certifications": [],
+  "achievements": [],
+  "preferred_industries": [
+    "Artificial Intelligence",
+    "Machine Learning",
+    "Developer Tools",
+    "SaaS"
+  ],
+  "job_categories": [
+    "software_engineering",
+    "artificial_intelligence",
+    "machine_learning",
+    "data_engineering",
+    "product_management"
+  ],
+  "location_preferences": [
+    "India",
+    "Bengaluru",
+    "Chennai",
+    "Hyderabad",
+    "Pune",
+    "Mumbai",
+    "Delhi NCR",
+    "Kolkata",
+    "Remote"
+  ],
+  "employment_preferences": [
+    "Full-time",
+    "Internship"
+  ],
+  "work_authorization": "",
+  "salary_expectations": "",
+  "verified_facts_hash": ""
+}

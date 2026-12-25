@@ -1,0 +1,58 @@
+# Candidate-approved reusable application answer templates.
+# NEVER invent referral sources, work authorization, relocation, prior employment,
+# salary commitments, or personal/legal declarations.
+# Leave any `answer` blank until the candidate explicitly approves and fills it.
+
+approved_templates:
+  # Examples (leave empty until explicitly approved by candidate):
+  referral_source:
+    question_pattern: "(how did you hear|how did you connect|where did you find|source)"
+    answer: ""
+    approved_by_candidate: false
+    note: "Candidate must explicitly approve their truthful referral/discovery source (e.g., Company career page)."
+
+  work_authorization_india:
+    question_pattern: "(authorized to work in india|work authorization.*india)"
+    answer: ""
+    approved_by_candidate: false
+    note: "Requires explicit candidate confirmation."
+
+  work_authorization_us:
+    question_pattern: "(authorized to work in the (?:us|united states)|visa sponsorship|sponsorship)"
+    answer: ""
+    approved_by_candidate: false
+    note: "Requires explicit candidate confirmation."
+
+  relocation:
+    question_pattern: "(willing to relocate|relocation|able to work (?:onsite|in-office|hybrid))"
+    answer: ""
+    approved_by_candidate: false
+    note: "Requires explicit candidate confirmation."
+
+  prior_employment:
+    question_pattern: "(ever worked for|previously employed|worked at .* before)"
+    answer: ""
+    approved_by_candidate: false
+    note: "Requires explicit candidate confirmation per company."
+
+  salary_expectations:
+    question_pattern: "(salary expectation|expected ctc|desired compensation|expected pay)"
+    answer: ""
+    approved_by_candidate: false
+    note: "Requires explicit candidate confirmation."
+
+  notice_period:
+    question_pattern: "(notice period|earliest start date|when can you start)"
+    answer: ""
+    approved_by_candidate: false
+    note: "Requires explicit candidate confirmation (expected graduation: 2027)."
+
+# Profile-grounded factual snippets (auto-derived strictly from master_profile.json)
+never_auto_answer_categories:
+  - referral_source
+  - work_authorization_question
+  - demographic_question
+  - legal_declaration
+  - salary_commitment
+  - prior_employment
+  - relocation_commitment

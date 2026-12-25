@@ -1,0 +1,46 @@
+# JOBHUNTER AI — Cloud-Ready Compose Stack (PC-off capable when hosted on a cloud VM/VPS)
+# Note: SQLite requires a single writer volume; for multi-node scale migrate to managed PostgreSQL.
+services:
+  dashboard:
+    build: .
+    container_name: jobhunter-dashboard
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      - TZ=Asia/Kolkata
+      - DASHBOARD_HOST=0.0.0.0
+      - DASHBOARD_PORT=8787
+    env_file:
+      - .env
+    volumes:
+      - ./database:/app/database
+      - ./output:/app/output
+      - ./tracker:/app/tracker
+      - ./logs:/app/logs
+      - ./profile:/app/profile
+      - ./config:/app/config:ro
+      - ./secrets:/app/secrets:ro
+
+  scheduler-worker:
+    build: .
+    container_name: jobhunter-scheduler
+    restart: unless-stopped
+    command: ["python", "deploy/worker_scheduler.py"]
+    environment:
+      - TZ=Asia/Kolkata
+    env_file:
+      - .env
+    volumes:
+      - ./database:/app/database
+      - ./output:/app/output
+      - ./tracker:/app/tracker
+      - ./logs:/app/logs
+      - ./profile:/app/profile
+      - ./config:/app/config:ro
+      - ./secrets:/app/secrets:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pathlib, time; p=pathlib.Path('/app/logs/worker_heartbeat.txt'); assert p.exists() and time.time()-p.stat().st_mtime < 300"]
+      interval: 60s
+      timeout: 10s
+      retries: 3

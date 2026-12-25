@@ -1,0 +1,54 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.token
+*.enc
+config/secrets/
+secrets/*
+!secrets/.gitkeep
+database/vault/
+
+# Private candidate data & generated outputs
+profile/*
+!profile/.gitkeep
+!profile/master_profile.example.json
+output/*
+!output/.gitkeep
+tracker/*.xlsx
+database/*.db
+database/*.db-wal
+database/*.db-shm
+database/backups/
+logs/*
+!logs/.gitkeep
+
+# Private local run reports (may contain personal emails/IDs)
+FINAL_DEPLOYMENT_REPORT.md
+FINAL_REMAINING_WORK_REGISTER.md
+GITHUB_PUBLIC_RELEASE_REPORT.md
+CONSOLIDATED_CANDIDATE_ANSWER_REQUEST.md
+
+# Browser automation session data & cookies
+browser_data/
+playwright_profile/
+.auth/
+
+# Python / build / test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.DS_Store
+Thumbs.db
+
+*.log
+

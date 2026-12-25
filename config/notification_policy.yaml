@@ -1,0 +1,80 @@
+# JOBHUNTER AI - Centralized Low-Noise Email Notification Policy
+# Your Gmail receives ONLY TWO routine categories:
+#   1. Human Intervention Required (immediate, consolidated digest when multiple apps block together)
+#   2. Scheduled Six-Hour Excel Progress Report (complete 8-sheet tracker attachment)
+# Everything else is recorded silently in SQLite and Excel (including Notification History suppression audit).
+
+policy_mode: LOW_NOISE_TWO_CATEGORY
+
+allowed_email_categories:
+  - HUMAN_INTERVENTION_REQUIRED
+  - SCHEDULED_SIX_HOUR_REPORT
+  - CRITICAL_SYSTEM_FAILURE
+
+human_intervention:
+  consolidate_digest: true
+  send_immediately: true
+  allowed_types:
+    - ACTION_REQUIRED_CAPTCHA_REQUIRED
+    - ACTION_REQUIRED_RECAPTCHA
+    - ACTION_REQUIRED_HCAPTCHA
+    - ACTION_REQUIRED_MFA_REQUIRED
+    - ACTION_REQUIRED_LOGIN_REQUIRED
+    - ACTION_REQUIRED_WORK_AUTHORIZATION_REQUIRED
+    - ACTION_REQUIRED_SPONSORSHIP_REQUIRED
+    - ACTION_REQUIRED_EXPERIENCE_MISMATCH
+    - ACTION_REQUIRED_LEGAL_CONSENT_REQUIRED
+    - ACTION_REQUIRED_NDA_ACKNOWLEDGMENT
+    - ACTION_REQUIRED_MANDATORY_PERSONAL_ANSWER
+    - ACTION_REQUIRED_PERSONAL_ESSAY_REQUIRED
+    - ACTION_REQUIRED_AVAILABILITY_CONFIRMATION_REQUIRED
+    - ACTION_REQUIRED_ASSESSMENT_REQUIRES_CANDIDATE
+    - ACTION_REQUIRED_INTERVIEW_REQUIRES_CANDIDATE
+    - ACTION_REQUIRED_OTHER_HUMAN_INPUT
+    - HUMAN_INTERVENTION_DIGEST
+
+scheduled_report:
+  enabled: true
+  interval_hours: 6
+  timezone: Asia/Kolkata
+  subject_prefix: "[JOBHUNTER AI REPORT] Job Search & Application Progress"
+  include_no_change_notice: true
+
+# All of these are recorded in SQLite + Excel (Notification History marked SUPPRESSED_BY_POLICY)
+# and summarized inside the next six-hour Excel report. NO individual Gmail emails sent.
+suppressed_email_types:
+  - JOB_DISCOVERED
+  - JOB_EVALUATED
+  - COMPANY_ADDED
+  - ELIGIBILITY_REJECTED
+  - LISTING_CLOSED
+  - DUPLICATE_DETECTED
+  - RESUME_GENERATED
+  - COVER_LETTER_GENERATED
+  - DOCUMENT_VALIDATED
+  - HUMANIZATION_COMPLETED
+  - FORM_FILLED
+  - RESUME_UPLOADED
+  - VERIFIED_SUBMISSION
+  - APPLICATION_RECEIVED
+  - UNDER_REVIEW
+  - SHORTLISTED
+  - ASSESSMENT_INVITATION
+  - INTERVIEW_INVITATION
+  - GD_INVITATION
+  - ADDITIONAL_INFO_REQUESTED
+  - REJECTION
+  - OFFER
+  - OTHER_RELEVANT
+  - SCHEDULER_STARTED
+  - DISCOVERY_COMPLETED
+  - MONITOR_COMPLETED
+  - BACKUP_COMPLETED
+  - HEALTH_CHECK_OK
+  - DASHBOARD_STARTED
+  - RECOVERY_OK
+  - TEST_COMPLETED
+
+# Optional explicit allowlist override for legacy callers (default false = strict low-noise policy)
+allow_individual_lifecycle_emails: false
+allow_individual_submission_emails: false

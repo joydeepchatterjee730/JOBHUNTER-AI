@@ -1,0 +1,66 @@
+# Application Authorization Policy
+# Modes:
+#   MODE_1_PREPARE_ONLY                 - Prepare documents and fill dry-run preview without submitting
+#   MODE_2_BATCH_APPROVAL               - Present eligible batch for single user approval before submit
+#   MODE_3_AUTONOMOUS_AUTHORIZED        - Legacy autonomous mode
+#   AUTO_SUBMIT_WITH_HUMAN_VERIFICATION - Standing user authorization for routine eligible job applications.
+#                                         Automatically prepares, validates, fills, uploads, and submits
+#                                         eligible openings. Pauses and emails ONLY for genuine human
+#                                         verification (CAPTCHA/reCAPTCHA/hCaptcha/MFA/login), separate legal
+#                                         commitments (NDA/contracts/opt-in marketing), or missing mandatory info.
+
+mode: MODE_1_PREPARE_ONLY
+
+autonomous_criteria:
+  min_match_score: 70.0
+  require_eligible: true
+  require_content_validated: true
+  require_clever_humanized: true
+  hold_unknown_international_work_auth: true
+  allowed_ats_platforms:
+    - greenhouse
+    - lever
+    - ashby
+    - direct_career
+    - local_test_form
+  max_submissions_per_run: 10
+  max_submissions_per_day: 25
+  delay_between_submissions_seconds: 15
+  headless: true
+  browser_concurrency: 1
+  capture_screenshots: true
+  persist_browser_sessions: true
+  exceptional_gmail_notifications_only: true
+
+always_pause_for:
+  - captcha
+  - otp
+  - mfa
+  - expired_login
+  - missing_candidate_info
+  - unfamiliar_mandatory_question
+  - legal_declaration
+  - nda_acknowledgment
+  - demographic_question
+  - salary_commitment
+  - marketing_opt_in
+  - unsupported_field
+  - security_challenge
+  - automation_prohibited
+
+never_bypass:
+  - recaptcha
+  - hcaptcha
+  - cloudflare_turnstile
+  - email_pin_verification
+  - mfa_challenge
+  - account_login_wall
+
+email_automation:
+  default_transport: gmail_api
+  max_emails_per_run: 5
+  attach_cover_letter_by_default: false
+  require_tailored_resume: true
+  allow_master_resume_fallback: false
+  mark_gmail_accepted_as: EMAIL_SENT
+  # Gmail HTTP 200 acceptance does NOT verify recipient mailbox delivery or mark APPLIED.

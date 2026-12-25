@@ -1,0 +1,128 @@
+sources:
+  greenhouse:
+    enabled: true
+    type: ats_api
+    classification: FULLY_SUPPORTED
+    apply_classification: LIMITED_BROWSER_AUTOMATION
+    boards:
+      # Users can add/remove public Greenhouse board tokens freely
+      - openai
+      - anthropic
+      - scaleai
+      - databricks
+      - stripe
+      - figma
+      # Removed 404 dead board tokens on 2026-12-25 (verified HTTP 404 on boards-api.greenhouse.io):
+      # - razorpay
+      # - postman
+      # - phonepe
+      - groww
+      - inmobi
+      - rubrik
+      - mongodb
+      - druva
+      - gitlab
+
+  lever:
+    enabled: true
+    type: ats_api
+    classification: FULLY_SUPPORTED
+    apply_classification: LIMITED_BROWSER_AUTOMATION
+    boards:
+      - spotify
+      - palantir
+      - netflix
+      - mistral
+      - shieldai
+      - meesho
+      - cred
+      - fampay
+      - hevodata
+      - zeta
+      - mindtickle
+
+  ashby:
+    enabled: true
+    type: ats_api
+    classification: FULLY_SUPPORTED
+    apply_classification: LIMITED_BROWSER_AUTOMATION
+    boards:
+      - notion
+      - linear
+      - perplexity
+      - cursor
+      - langchain
+      - ramp
+      - vanta
+      - sarvam
+      - atlan
+
+  ycombinator:
+    enabled: true
+    type: public_feed
+    classification: DISCOVERY_ONLY
+    apply_classification: MANUAL_AUTHORIZATION_REQUIRED
+    url: https://www.ycombinator.com/jobs
+
+  hn_hiring:
+    enabled: true
+    type: public_api
+    classification: DISCOVERY_ONLY
+    apply_classification: LIMITED_BROWSER_AUTOMATION
+    api_url: https://hn.algolia.com/api/v1/search
+
+  direct_career:
+    enabled: true
+    type: jsonld_html
+    classification: LIMITED_BROWSER_AUTOMATION
+    apply_classification: LIMITED_BROWSER_AUTOMATION
+    urls: []
+
+  manual_import:
+    enabled: true
+    type: file_import
+    classification: MANUAL_AUTHORIZATION_REQUIRED
+    apply_classification: MANUAL_AUTHORIZATION_REQUIRED
+    import_path: profile/imported_jobs.json
+
+  linkedin:
+    enabled: false
+    type: restricted
+    classification: MANUAL_AUTHORIZATION_REQUIRED
+    apply_classification: NOT_SUPPORTED
+    note: No public search API; User Agreement Section 8.2 prohibits automated scraping/bots. Use manual_import.
+
+  handshake:
+    enabled: false
+    type: restricted
+    classification: MANUAL_AUTHORIZATION_REQUIRED
+    apply_classification: NOT_SUPPORTED
+    note: Partner/university-gated, FERPA-sensitive. Use manual_import.
+
+  glassdoor:
+    enabled: false
+    type: restricted
+    classification: NOT_SUPPORTED
+    apply_classification: NOT_SUPPORTED
+    note: No public API, strict anti-bot/Cloudflare, ToS prohibits automated harvesting.
+
+  wellfound:
+    enabled: false
+    type: restricted
+    classification: MANUAL_AUTHORIZATION_REQUIRED
+    apply_classification: NOT_SUPPORTED
+    note: No public API; ToS prohibits automated extraction. Use manual_import.
+
+  naukri:
+    enabled: false
+    type: restricted
+    classification: MANUAL_AUTHORIZATION_REQUIRED
+    apply_classification: NOT_SUPPORTED
+    note: Enterprise-only API; strict anti-scraping firewalls. Use manual_import.
+
+  indeed:
+    enabled: false
+    type: restricted
+    classification: MANUAL_AUTHORIZATION_REQUIRED
+    apply_classification: NOT_SUPPORTED
+    note: Public search API restricted to partners; ToS prohibits scraping. Use manual_import.
